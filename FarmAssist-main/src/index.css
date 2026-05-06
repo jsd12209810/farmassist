@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sub bg-gradient-to-br from-primary-950 via-primary-900 to-primary-800 text-white min-h-screen overflow-x-hidden;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-main font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/10 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl;
+  }
+
+  .glass-input {
+    @apply bg-white/5 border border-white/10 text-white rounded-xl px-4 py-3 transition-all focus:outline-none focus:bg-white/10 focus:border-primary-400 focus:ring-4 focus:ring-primary-500/20;
+  }
+
+  .btn {
+    @apply font-main font-semibold px-6 py-3 rounded-xl cursor-pointer transition-all inline-flex items-center justify-center gap-2;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary-500 to-primary-600 text-white shadow-lg shadow-primary-500/30 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary-500/50 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-outline {
+    @apply bg-transparent border border-white/10 text-white hover:bg-white/10 hover:border-white;
+  }
+
+  .badge {
+    @apply px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider;
+  }
+  
+  .badge-success { @apply bg-primary-500/20 text-primary-300; }
+  .badge-info { @apply bg-blue-500/20 text-blue-300; }
+  .badge-warning { @apply bg-amber-500/20 text-amber-300; }
+  .badge-error { @apply bg-red-500/20 text-red-300; }
+}
+
+/* Custom Utilities for smooth transitions */
+.animate-slide-up {
+  @apply opacity-0 translate-y-8 animate-[slideUp_0.6s_cubic-bezier(0.23,1,0.32,1)_forwards];
+}
+
+@keyframes slideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
